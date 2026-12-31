@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseFlow | Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f8fc;
+            color: #25263a;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 240px;
+            background: white;
+            padding: 30px 20px;
+            border-right: 1px solid #eeeeF3;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #6c63ff;
+            margin-bottom: 45px;
+        }
+
+        .menu-title {
+            color: #999;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .menu-item {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            color: #555;
+            text-decoration: none;
+        }
+
+        .menu-item.active {
+            background: #eeeefe;
+            color: #6c63ff;
+            font-weight: bold;
+        }
+
+        .main {
+            flex: 1;
+            padding: 35px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+        }
+
+        .header p {
+            color: #888;
+            margin-top: 7px;
+        }
+
+        .profile {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .card p {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 27px;
+        }
+
+        .purple {
+            color: #6c63ff;
+        }
+
+        .green {
+            color: #19b37a;
+        }
+
+        .orange {
+            color: #ff9f43;
+        }
+
+        .transactions {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-size: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            color: #999;
+            font-size: 13px;
+            font-weight: normal;
+            padding: 15px 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        td {
+            padding: 18px 10px;
+            border-bottom: 1px solid #f2f2f2;
+            font-size: 14px;
+        }
+
+        .amount {
+            color: #6c63ff;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #999;
+            padding: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                width: 180px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .header {
+                align-items: flex-start;
+                gap: 15px;
+                flex-direction: column;
+            }
+
+            .transactions {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            ExpenseFlow.
+        </div>
+
+        <p class="menu-title">MENU</p>
+
+        <a href="/" class="menu-item active">
+            Dashboard
+        </a>
+
+        <a href="#" class="menu-item">
+            Transactions
+        </a>
+
+        <a href="#" class="menu-item">
+            Reports
+        </a>
+
+        <a href="#" class="menu-item">
+            Settings
+        </a>
+
+    </aside>
+
+
+    <main class="main">
+
+        <div class="header">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your expense overview.</p>
+            </div>
+
+            <div class="profile">
+                My Account
+            </div>
+
+        </div>
+
+
+        <section class="cards">
+
+            <div class="card">
+                <p>Total Expenses</p>
+
+                <h2 class="purple"
+                    th:text="|₹${totalExpenses}|">
+                    ₹0
+                </h2>
+            </div>
+
+
+            <div class="card">
+                <p>Monthly Budget</p>
+
+                <h2 class="green" th:text="|₹${monthlyBudget}|">
+                     ₹20,000
+                    </h2>
+            </div>
+
+
+            <div class="card">
+                <p>Remaining Budget</p>
+
+                <h2 class="orange" th:text="|₹${remainingBudget}|">
+                    ₹20,000
+                </h2>
+            </div>
+
+        </section>
+
+        <!-- Add Expense Form -->
+         <p th:if="${message}"
+          th:text="${message}"
+          style="color: green; margin-bottom: 15px; font-weight: bold;">
+        </p>
+
+        <section class="transactions" style="margin-bottom: 30px;">
+
+            <div class="section-heading">
+                <h2>Add New Expense</h2>
+             </div>
+
+             <form action="/expenses" method="post">
+
+             <div style="margin-bottom: 15px;">
+            <label>Expense Name</label><br>
+            <input type="text"
+                   name="name"
+                   placeholder="Example: Food"
+                   required>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+            <label>Amount (₹)</label><br>
+            <input type="number"
+                   name="amount"
+                   step="0.01"
+                   min="0.01"
+                   placeholder="Enter amount"
+                   required>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+            <label>Category</label><br>
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Education">Education</option>
+                <option value="Other">Other</option>
+            </select>
+            </div>
+
+            <button type="submit">
+            Add Expense
+            </button>
+
+             </form>
+
+        </section>
+
+
+        
+
+        <section class="transactions">
+
+            <div class="section-heading">
+                <h2>Recent Transactions</h2>
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Expense Name</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="expense : ${expenses}">
+
+                        <td th:text="${expense.name}">
+                            Expense name
+                        </td>
+
+                        <td th:text="${expense.category}">
+                            Category
+                        </td>
+
+                        <td th:text="${expense.date}">
+                            Date
+                        </td>
+
+                        <td class="amount"
+                            th:text="|₹${expense.amount}|">
+                            ₹0
+                        </td>
+                        <td>
+                        <a th:href="@{/expenses/edit/{id}(id=${expense.id})}"
+                        style="background:#eeeefe; color:#6c63ff;
+                        padding:8px 14px; border-radius:7px;
+                        text-decoration:none;">
+                        Edit
+                        </a>
+
+                       <form th:action="@{/expenses/delete/{id}(id=${expense.id})}"
+                       method="post"
+                       style="display:inline;">
+
+                       <button type="submit"
+                       style="background:#ffe8e8; color:#e74c3c;
+                       border:none; padding:8px 14px;
+                       border-radius:7px; cursor:pointer;">
+                       Delete
+                       </button>
+    </form>
+</td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(expenses)}">
+                        <td colspan="5" class="empty-message">
+                            No expenses added yet.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
