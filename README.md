@@ -54,6 +54,18 @@ Database name: `expense_tracker`
 
 The application uses Spring Data JPA to perform database operations.
 
+
+## Screenshots
+
+### Dashboard
+![Dashboard](images/dashboard.png)
+
+### Add Expense
+![Add Expense](images/add-expense.png)
+
+### Edit Expense
+![Edit Expense](images/edit-expense.png)
+
 ## How to Run the Project
 
 1. Install Java and MySQL.
